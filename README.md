@@ -10,7 +10,7 @@ Modifying Path of Exile 2 client files may violate the game's terms of service a
 
 ## Download
 
-Download the latest release from [GitHub Releases](https://github.com/MoonFlowen/PoE2Smoother/releases).
+Download the Windows x64 ZIP from the [latest GitHub release](https://github.com/MoonFlowen/PoE2Smoother/releases/latest).
 
 Extract the **entire ZIP** to any folder and run `PoE2Smoother.App.exe`. No .NET runtime installation is required.
 
@@ -25,7 +25,7 @@ The app does not auto-update. To install a newer release:
 
 Your settings, backups, and license are stored in `%AppData%\PoE2Smoother\` and are kept when you replace the install folder. Keep all files from the ZIP together — do not copy only the exe.
 
-After a PoE 2 game patch, use the **Re-patch** banner or **Quick Optimize** even if the app version did not change.
+After a game update, use **Re-patch** to apply your selected settings again. **Quick Optimize** applies the preset with 1.8× zoom.
 
 ## Requirements
 
@@ -42,6 +42,26 @@ The release already includes `oo2core_9_win64.dll`, which is required to read Po
 4. Click **Quick Optimize** to apply map reveal, remove soft particles, set zoom to 1.8x, and patch in one step.
 5. After a game patch, use the **Re-patch** banner or Quick Optimize again.
 6. Use **Restore** to revert all patched files to their original snapshots.
+
+## Camera zoom and fog
+
+**Camera zoom** adjusts the distance at which the camera stops drawing geometry in supported campaign areas, maps and hideouts. Smoother recalculates the distance from the original files each time you apply the profile. For Slick, Trail and Entombed Hideout, it estimates the missing distance from similar cameras.
+
+| Desired result | Settings |
+|---|---|
+| Keep light mist at 2.4× | Leave **Reduce dense fog above 1.8× zoom** on and **Fog** off. |
+| Keep the original atmosphere | Turn both options off. |
+| Disable supported atmospheric fog at any zoom | Turn **Fog** on. It takes priority over the first option. |
+
+The threshold uses the multiplier saved in Smoother. Moving the mouse wheel in the game leaves the profile unchanged. Close Path of Exile 2, then click **Verify** and **Patch** after changing the settings. **Quick Optimize** sets the multiplier to 1.8×.
+
+## Boss camera
+
+In **Visual**, turn on **Disable boss auto-zoom** below the camera slider. Expand **Boss scripts selected** to choose encounters. All supported scripts start selected. **Shared boss intro** affects every encounter using that intro, including bosses with their own separate arena controls.
+
+Keep **Camera zoom** on to use your chosen multiplier, or turn it off to keep the game's normal distance. With just the boss option enabled, camera pans and rotation are preserved. Close Path of Exile 2, then click **Verify** and **Patch**. Apply the profile again after changing the selection.
+
+The option starts off, which keeps the previous behavior of **Camera zoom**. Quick Optimize preserves your boss selection and sets the multiplier to 1.8×.
 
 ## License activation
 
@@ -65,14 +85,19 @@ On first run, the app creates:
 - `%AppData%\PoE2Smoother\settings.json`
 - `%AppData%\PoE2Smoother\backups`
 
+**Open backup folder** opens the history for the selected game installation. On the first Patch or Restore after upgrading from shared backups, the app checks for matching patched files. Confirm the displayed installation if those originals came from it. The app verifies the backup contents and keeps the shared archive. If several different originals match a patched file, the activity log lists the path. Use the game launcher's file verification to recover that file.
+
+After moving a patched game, select the new folder and run Patch or Restore. When the app finds matching patched files, enter the previous game path to reconnect its verified backup history. Choose a separate history if you are working with an independent copy. Restore reports when the selected installation has no backup history.
+
 ## Features
 
 ### Map
-- Readable map layout with configurable outline colors
+- Readable map layout with configurable outlines and a light blue tint inside unexplored passages. The mask follows the current map and fades as you explore. Set the fill to 0% for outlines only. The default is 18%.
 - Atlas fog removal
 
 ### Visual
-- Camera zoom (adjustable multiplier)
+- Camera zoom with optional dense fog reduction above 1.8×
+- Selective control over automatic zoom in boss encounters
 - Fog, rain, clouds, environment particles
 - Shadows, lights, delirium, particles, effects
 - Screen shake removal, corpse removal
@@ -100,11 +125,10 @@ On first run, the app creates:
 |------|-------------|
 | `PoE2Smoother.App.exe` | Main application |
 | `oo2core_9_win64.dll` | Bundled Oodle library for reading PoE 2 bundles |
-| `*.dll` | Required WPF runtime libraries — keep them next to the exe |
 | `README.md` | This guide |
 | `OODLE.txt` | Short note about the bundled Oodle library |
 
-**Important:** do not move `PoE2Smoother.App.exe` without the other DLL files from the archive.
+The executable includes the .NET runtime. Keep `oo2core_9_win64.dll` next to it.
 
 ## Troubleshooting
 
@@ -118,7 +142,7 @@ The release already includes `oo2core_9_win64.dll`. If Verify still fails with a
 
 ### Game updated / patches stopped working
 
-When Path of Exile 2 patches, client files change. The app shows a **Re-patch** banner when it detects a client fingerprint mismatch. Click **Re-patch** or **Quick Optimize** to re-apply your profile.
+When the app detects a new game build, click **Re-patch** to reapply your selected profile.
 
 ### Verify Game Files
 
