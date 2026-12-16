@@ -43,6 +43,12 @@ The release already includes `oo2core_9_win64.dll`, which is required to read Po
 5. After a game patch, use the **Re-patch** banner or Quick Optimize again.
 6. Use **Restore** to revert all patched files to their original snapshots.
 
+## Standalone GGG client
+
+When upgrading from a patch made with 1.2.16 or earlier, allow the GGG launcher to finish updating once and close the game. Select the folder containing `Content.ggpk`, check that Smoother shows **Standalone Content.ggpk**, then apply your profile. If you use both Steam and GGG, check the selected path first.
+
+Smoother stores separate local bundles and the original compressed index inside the archive. Keep extra disk space available for these files. While a profile is active the index and folder records retain the original hashes. The actual modified index SHA-256 is stored and checked separately by Smoother. A full file verification or a game update can remove the patch. Use **Restore** before verification to return the original index and resources.
+
 ## Camera zoom and fog
 
 **Camera zoom** adjusts the distance at which the camera stops drawing geometry in supported campaign areas, maps and hideouts. Smoother recalculates the distance from the original files each time you apply the profile. For Slick, Trail and Entombed Hideout, it estimates the missing distance from similar cameras.
