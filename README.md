@@ -49,6 +49,14 @@ When upgrading from a patch made with 1.2.16 or earlier, allow the GGG launcher 
 
 Smoother stores separate local bundles and the original compressed index inside the archive. Keep extra disk space available for these files. While a profile is active the index and folder records retain the original hashes. The actual modified index SHA-256 is stored and checked separately by Smoother. A full file verification or a game update can remove the patch. Use **Restore** before verification to return the original index and resources.
 
+## Monster life bars before the first hit
+
+In the game, set **Show Mini Life Bar Above NPCs** to **Enemies Only** or **Allies and Enemies**. Close the game, open **Visual** in Smoother, select **Always show monster life bars**, then click **Verify** and **Patch**.
+
+This experimental option adjusts local life and energy shield calculations in the shared monster template. The bars may be slightly inaccurate. Creatures with their own display rules can still hide them. **Quick Optimize** keeps your selection.
+
+To undo just this change, clear the checkbox and click **Patch** again. **Restore** reverts the entire profile.
+
 ## Camera zoom and fog
 
 **Camera zoom** adjusts the distance at which the camera stops drawing geometry in supported campaign areas, maps and hideouts. Smoother recalculates the distance from the original files each time you apply the profile. For Slick, Trail and Entombed Hideout, it estimates the missing distance from similar cameras.
