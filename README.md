@@ -49,6 +49,20 @@ When upgrading from a patch made with 1.2.16 or earlier, allow the GGG launcher 
 
 Smoother stores separate local bundles and the original compressed index inside the archive. Keep extra disk space available for these files. While a profile is active the index and folder records retain the original hashes. The actual modified index SHA-256 is stored and checked separately by Smoother. A full file verification or a game update can remove the patch. Use **Restore** before verification to return the original index and resources.
 
+## Colors and exceptions
+
+1. Open **Items → Edit colors**. Filter by text, stat ID or category. Select several rows with Ctrl or Shift and pick a swatch or a custom RGB color. **Starter colors** adds suggestions without replacing your existing colors.
+2. Save the list. Smoother enables coloring when it contains at least one modifier. English and Russian descriptions share the same color rules. A shared description can affect several tooltips.
+3. Use **Verify** to preview and **Patch** to apply. To remove the colors and keep your choices, turn off **Color modifiers** and patch again. **Restore** removes all applied patches.
+
+Under **Map**, enable **Custom map colors** to pick wall and floor colors, wall brightness and explored floor opacity. The unexplored fill slider stays independent.
+
+Under **Visual**, leave the main fog or light switch off to select individual layers. Under **Skill Gems**, choose the exceptions list to keep effects when removing skills or particles globally. Under **Performance**, use **MTX exceptions** to keep specific cosmetic groups or preserve town portals. Group names come from game resource paths. Exceptions do not override the experimental black screen mode.
+
+Under **Sounds**, the combined sound effects option preserves recognized music, interface and voice events. Recognition depends on the event names in the installed game.
+
+Search above the tabs to locate a setting. **Presets** previews the switches that Clarity, Balanced or Performance will change. Use ↶ to undo the selection before patching. **Quick Optimize** still applies its own preset directly.
+
 ## Monster life bars before the first hit
 
 In the game, set **Show Mini Life Bar Above NPCs** to **Enemies Only** or **Allies and Enemies**. Close the game, open **Visual** in Smoother, select **Always show monster life bars**, then click **Verify** and **Patch**.
